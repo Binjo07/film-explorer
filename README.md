@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# Film Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript app that fetches Studio Ghibli films from a public API and displays them with search, decade filtering, a detail modal, and contextual stats.
 
-Currently, two official plugins are available:
+**Live:** https://film-explorer.olatunjiolabinjo55.workers.dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Fetches 22 Studio Ghibli films from the Ghibli API
+- Three UI states: loading, error (with Retry button), and data
+- Film cards with image, title, director, and release year
+- View Details opens a modal with image, title, description, director, producer, year, running time, and RT score
+- Modal closes via button or overlay click; content click doesn't close
+- Search by film title (case-insensitive, partial match)
+- Filter by decade: All / 1980s / 1990s / 2000s / 2010s
+- Search + filter combine (AND)
+- Stats: total films, total running time, distinct decades
+- "X of Y" stats appear when a filter or search is active
+- Responsive layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+npm install
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+src/
+├── App.tsx               Renders Dashboard inside a page wrapper
+├── App.css               All styles
+├── index.css             (empty)
+├── types/
+│   └── index.ts          Film, DecadeFilter
+└── components/
+    ├── Dashboard.tsx     Owns films, loading, error, search, decadeFilter, selectedFilm
+    ├── FilmList.tsx      Renders FilmCards
+    ├── FilmCard.tsx      Image + title + director + year + View Details button
+    ├── FilmModal.tsx     Detail modal with overlay close
+    ├── FilterBar.tsx     Search input + decade buttons
+    
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+    
