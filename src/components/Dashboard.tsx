@@ -21,7 +21,7 @@ export function Dashboard(){
         if (!response.ok){
             throw new Error('Failed to fetch')
         }
-        const data = await response.json()
+        const data : Film[] = await response.json()
         setFilms(data)
         }
     catch (error){
@@ -38,7 +38,7 @@ export function Dashboard(){
 
     const filteredFilms = films.filter((film)=>film.title.toLowerCase().includes(search.toLowerCase())).
                             filter((film)=>filterStatus === 'All' ? true : filterStatus === 1980 ?
-                        Number(film.release_date) < 1990 : filterStatus === 1990 ? Number(film.release_date) >= 1990 && Number(film.release_date) < 2000 : filterStatus === 2000 ? Number(film.release_date) >= 2000 && Number(film.release_date) < 2010 : Number(film.release_date) >= 2010)
+                        Number(film.release_date) >= 1980 && Number(film.release_date) < 1990 : filterStatus === 1990 ? Number(film.release_date) >= 1990 && Number(film.release_date) < 2000 : filterStatus === 2000 ? Number(film.release_date) >= 2000 && Number(film.release_date) < 2010 : Number(film.release_date) >= 2010)
     return(
         <div >
             {loading ? <p>Loading...</p> : error !== '' ? 
